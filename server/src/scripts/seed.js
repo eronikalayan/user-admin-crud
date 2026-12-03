@@ -1,10 +1,10 @@
-// Replaces all users with sample data.  Run: npm run seed
+// Replaces all users (PostgreSQL) with sample data and clears the activity log (MongoDB).
+// Run: npm run seed
 
+import { connectPostgres, closePostgres, query } from '../config/postgres.js';
 import { connectMongo, disconnectMongo } from '../config/mongo.js';
-import User from '../models/User.js';
-// TODO #30: seed users into PostgreSQL instead and clear the activity log:
-//   connectPostgres() + connectMongo(), query('DELETE FROM users'), Activity.deleteMany({}),
-//   userRepository.create(sample) for each sample, then close both connections in finally.
+import * as userRepository from '../repositories/userRepository.js';
+import Activity from '../models/Activity.js';
 
 const SAMPLE_USERS = [
   { fullName: 'Avery Morgan', email: 'avery@example.com', role: 'Admin', status: 'Active' },
@@ -14,15 +14,18 @@ const SAMPLE_USERS = [
 
 async function seed() {
   try {
-    await connectMongo(process.env.MONGODB_URI);
-    await User.deleteMany({});
-    await User.insertMany(SAMPLE_USERS);
-    console.log(`Inserted ${SAMPLE_USERS.length} users`);
+    await Promise.all([connectPostgres(), connectMongo(process.env.MONGODB_URI)]);
+    await query('DELETE FROM users');
+    await Activity.deleteMany({});
+    for (const user of SAMPLE_USERS) {
+      await userRepository.create(user); // one by one, so created_at keeps the list order
+    }
+    console.log(`Inserted ${SAMPLE_USERS.length} users and cleared the activity log`);
   } catch (error) {
     console.error('Seeding failed:', error);
     process.exitCode = 1;
   } finally {
-    await disconnectMongo();
+    await Promise.allSettled([closePostgres(), disconnectMongo()]);
   }
 }
 

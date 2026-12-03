@@ -1,17 +1,17 @@
 // Routes for /api/users (mounted in app.js).
+// Middleware runs left to right: validate the id and/or body, then the controller.
 
 import { Router } from 'express';
 import { getUsers, getUser, createUser, updateUser, deleteUser } from '../controllers/userController.js';
-import validateObjectId from '../middleware/validateObjectId.js';
-// TODO #27: use validateUuid instead of validateObjectId on /:id routes,
-//   and add validateUser before createUser and updateUser.
+import validateUuid from '../middleware/validateUuid.js';
+import validateUser from '../middleware/validateUser.js';
 
 const router = Router();
 
 router.get('/', getUsers);
-router.post('/', createUser);
-router.get('/:id', validateObjectId, getUser);
-router.put('/:id', validateObjectId, updateUser);
-router.delete('/:id', validateObjectId, deleteUser);
+router.post('/', validateUser, createUser);
+router.get('/:id', validateUuid, getUser);
+router.put('/:id', validateUuid, validateUser, updateUser);
+router.delete('/:id', validateUuid, deleteUser);
 
 export default router;
