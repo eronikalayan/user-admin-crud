@@ -5,7 +5,7 @@ A full-stack CRUD app for managing users: create, view, search, edit and delete 
 The frontend is plain HTML, CSS and JavaScript. The backend is a REST API built with Node.js and Express. Data is stored in MongoDB, and a migration is in progress that moves users to PostgreSQL and uses MongoDB for an activity log (see [ROADMAP.md](ROADMAP.md)).
 
 <!-- Add a screenshot: save it as docs/screenshot.png and uncomment the line below -->
-<!-- ![User Admin screenshot](docs/screenshot.png) -->
+[User Admin screenshot](docs/screenshot.png) 
 
 ## Features
 
