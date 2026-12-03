@@ -1,6 +1,6 @@
 # Guide 02 — PostgreSQL for users, MongoDB for the activity log
 
-> **Status: in progress.** TODOs #1–#34 live in `server/src`. Search with Cmd+Shift+F: `TODO #12`.
+> **Status: completed.** Kept as a learning reference. The TODO numbers no longer exist in the code; the finished code is in `server/src`.
 
 ## The idea
 

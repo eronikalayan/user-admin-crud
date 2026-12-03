@@ -9,3 +9,6 @@ node_modules/
 
 # Logs
 npm-debug.log*
+
+# Personal screenshots (may contain private data)
+Screenshot *.png
